@@ -167,11 +167,46 @@ Water-Quality-Prediction/
 
 ## How to Run the Project
 
-1. Clone or download this repository.
-2. Open `Water_Quality_Prediction.ipynb` in Google Colab or Jupyter Notebook.
-3. Install the required Python libraries using `requirements.txt`.
-4. Upload the water quality dataset and update its file path if needed.
-5. Run the notebook cells in order to explore the data, train the models, and evaluate their performance.
+Follow these steps to run the project on your own system.
+
+### Step 1: Get the Project
+
+Clone or download this GitHub repository to your computer.
+
+### Step 2: Open the Notebook
+
+Open `Water_Quality_Prediction.ipynb` using Google Colab or Jupyter Notebook.
+
+If you are using Google Colab, you can open the notebook through Colab's **File → Open notebook → GitHub** option.
+
+### Step 3: Install Required Libraries
+
+Install the required Python libraries listed in `requirements.txt`.
+
+If you are using Google Colab, run:
+
+```python
+!pip install -r requirements.txt
+```
+
+### Step 4: Upload the Dataset
+
+Upload the water quality dataset (`water_potability.csv`) to your notebook environment.
+
+Make sure the dataset file path matches the path used in the notebook. For Google Colab, the path used in this project is:
+
+```python
+'/content/water_potability.csv'
+```
+
+### Step 5: Run the Notebook
+
+Run all notebook cells in order.
+
+The notebook will guide you through data inspection, cleaning, exploratory data analysis, preprocessing, model training, evaluation, and sample prediction.
+
+The trained machine learning models are also available in the `models` folder.
+
 
 ## Limitations and Disclaimer
 
