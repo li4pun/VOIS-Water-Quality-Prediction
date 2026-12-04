@@ -62,4 +62,134 @@ I explored the dataset using different visualizations, including:
 - Potability distribution chart
 - Feature distribution histograms
 - Correlation heatmap
-- Box
+- Boxplots comparing potable and non-potable samples
+
+These visualizations helped me understand the dataset and identify patterns in the measurements.
+
+### 3. Data Preparation
+
+The dataset was divided into training and testing sets using an 80:20 ratio.
+
+I used preprocessing pipelines to handle missing values. Standard scaling was applied to Logistic Regression, while the tree-based models used median imputation without scaling.
+
+This approach also helped prevent data leakage by fitting preprocessing steps only on the training data.
+
+### 4. Model Training
+
+I trained three machine learning models:
+
+- Logistic Regression
+- Decision Tree Classifier
+- Random Forest Classifier
+
+### 5. Model Evaluation
+
+I compared the models using accuracy, precision, recall, F1-score, and confusion matrices.
+
+## Model Performance
+
+The following results were obtained on the test dataset:
+
+| Model | Accuracy | Precision | Recall | F1-Score |
+|---|---:|---:|---:|---:|
+| Logistic Regression | 60.98% | 0.00% | 0.00% | 0.00% |
+| Decision Tree | 59.60% | 48.13% | 45.31% | 46.68% |
+| Random Forest | 66.31% | 64.46% | 30.47% | 41.38% |
+
+### Key Findings
+
+- Random Forest achieved the highest accuracy of **66.31%**.
+- Decision Tree achieved the highest F1-score of **46.68%**.
+- Logistic Regression failed to identify any potable samples in the test set.
+- Decision Tree showed a better balance between precision and recall compared with the other models.
+
+Although Random Forest achieved the highest accuracy, accuracy alone does not tell the complete story. The other evaluation metrics are also important, particularly because the dataset contains more non-potable samples than potable samples.
+
+## Feature Importance
+
+Feature importance was examined using the Decision Tree and Random Forest models.
+
+Some of the important features identified were:
+
+- pH
+- Sulfate
+- Solids
+- Hardness
+
+The importance values indicate how the trained tree-based models used these features for prediction. They do not establish a cause-and-effect relationship.
+
+## Sample Prediction
+
+A sample from the test dataset was used to check the prediction functionality of the trained models.
+
+The actual class was **Potable (1)**.
+
+| Model | Prediction |
+|---|---|
+| Logistic Regression | Non-Potable (0) |
+| Decision Tree | Potable (1) |
+| Random Forest | Non-Potable (0) |
+
+The Decision Tree correctly predicted this particular sample. However, one sample is not enough to judge the overall performance of a model.
+
+## Saved Model Files
+
+The three trained machine learning pipelines were saved using Joblib.
+
+```text
+models/
+├── logistic_regression.pkl
+├── decision_tree.pkl
+└── random_forest.pkl
+```
+
+These files can be loaded again and used for future predictions without training the models from the beginning.
+
+## Project Structure
+
+```text
+Water-Quality-Prediction/
+│
+├── Water_Quality_Prediction.ipynb
+├── README.md
+├── requirements.txt
+│
+├── models/
+│   ├── logistic_regression.pkl
+│   ├── decision_tree.pkl
+│   └── random_forest.pkl
+│
+├── PPT_Screenshots/
+│
+└── presentation/
+    └── Final_Project_Presentation.pptx
+```
+
+## How to Run the Project
+
+1. Clone or download this repository.
+2. Open `Water_Quality_Prediction.ipynb` in Google Colab or Jupyter Notebook.
+3. Install the required Python libraries using `requirements.txt`.
+4. Upload the water quality dataset and update its file path if needed.
+5. Run the notebook cells in order to explore the data, train the models, and evaluate their performance.
+
+## Limitations and Disclaimer
+
+- The dataset contains missing values and an uneven distribution of target classes.
+- Model performance depends on the available dataset and the patterns it contains.
+- Predictions may not generalize to every real-world water source.
+- Feature importance does not prove that a particular measurement causes water to be potable or non-potable.
+
+**Important:** This project is an educational machine learning exercise. Its predictions must not be used as proof that water is safe or unsafe to drink. Actual drinking water safety must be determined through appropriate laboratory testing against established water quality standards.
+
+## Conclusion
+
+Through this project, I gained practical experience in data analysis, data visualization, preprocessing, machine learning model training, and model evaluation.
+
+Working with three different algorithms also helped me understand why comparing multiple evaluation metrics is important when selecting a machine learning model.
+
+---
+
+**Project:** Water Quality Prediction and Analysis  
+**Domain:** Machine Learning  
+**Notebook:** `Water_Quality_Prediction.ipynb`
