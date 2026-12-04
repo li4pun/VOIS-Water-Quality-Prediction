@@ -1,3 +1,4 @@
+
 # Water Quality Prediction and Analysis
 
 ## About the Project
@@ -19,13 +20,15 @@ The main aim of this project was to understand how machine learning can be appli
 
 The dataset contains **3,276 water samples** and **10 columns**, including nine input features and one target variable.
 
-The input features are:
+The dataset file (`water_potability.csv`) is included in the `dataset` folder of this repository. You do not need to download it separately.
+
+### Input Features
 
 | Feature | Description |
 |---|---|
 | pH | Indicates how acidic or alkaline the water is |
 | Hardness | Measures water hardness |
-| Solids | Represents the total dissolved solids |
+| Solids | Represents total dissolved solids |
 | Chloramines | Measures chloramine content |
 | Sulfate | Represents sulfate concentration |
 | Conductivity | Measures the ability of water to conduct electricity |
@@ -72,7 +75,7 @@ The dataset was divided into training and testing sets using an 80:20 ratio.
 
 I used preprocessing pipelines to handle missing values. Standard scaling was applied to Logistic Regression, while the tree-based models used median imputation without scaling.
 
-This approach also helped prevent data leakage by fitting preprocessing steps only on the training data.
+This approach helped prevent data leakage by fitting preprocessing steps only on the training data.
 
 ### 4. Model Training
 
@@ -103,7 +106,7 @@ The following results were obtained on the test dataset:
 - Logistic Regression failed to identify any potable samples in the test set.
 - Decision Tree showed a better balance between precision and recall compared with the other models.
 
-Although Random Forest achieved the highest accuracy, accuracy alone does not tell the complete story. The other evaluation metrics are also important, particularly because the dataset contains more non-potable samples than potable samples.
+Accuracy alone does not tell the complete story. Other evaluation metrics are also important, particularly because the dataset contains more non-potable samples than potable samples.
 
 ## Feature Importance
 
@@ -154,50 +157,46 @@ Water-Quality-Prediction/
 ├── README.md
 ├── requirements.txt
 │
-├── models/
-│   ├── logistic_regression.pkl
-│   ├── decision_tree.pkl
-│   └── random_forest.pkl
+├── dataset/
+│   └── water_potability.csv
 │
-├── PPT_Screenshots/
-│
-└── presentation/
-    └── Final_Project_Presentation.pptx
+└── models/
+    ├── logistic_regression.pkl
+    ├── decision_tree.pkl
+    └── random_forest.pkl
 ```
 
 ## How to Run the Project
 
-Follow these steps to run the project on your own system.
+Follow these steps to run the project using Google Colab.
 
 ### Step 1: Get the Project
 
-Clone or download this GitHub repository to your computer.
+Open this GitHub repository and click **Code → Download ZIP**. Extract the downloaded ZIP file on your computer.
 
 ### Step 2: Open the Notebook
 
-Open `Water_Quality_Prediction.ipynb` using Google Colab or Jupyter Notebook.
-
-If you are using Google Colab, you can open the notebook through Colab's **File → Open notebook → GitHub** option.
+Open Google Colab and select **File → Upload notebook**. Upload `Water_Quality_Prediction.ipynb` from the extracted project folder.
 
 ### Step 3: Install Required Libraries
 
-Install the required Python libraries listed in `requirements.txt`.
-
-If you are using Google Colab, run:
+Run the following command in a new Colab code cell:
 
 ```python
-!pip install -r requirements.txt
+!pip install pandas numpy matplotlib seaborn scikit-learn joblib
 ```
 
 ### Step 4: Upload the Dataset
 
-Upload the water quality dataset (`water_potability.csv`) to your notebook environment.
+Open the Files section in Google Colab and upload `water_potability.csv` from the `dataset` folder.
 
-Make sure the dataset file path matches the path used in the notebook. For Google Colab, the path used in this project is:
+Make sure the file is available at this path:
 
-```python
-'/content/water_potability.csv'
+```text
+/content/water_potability.csv
 ```
+
+This matches the dataset path used in the notebook.
 
 ### Step 5: Run the Notebook
 
@@ -205,8 +204,7 @@ Run all notebook cells in order.
 
 The notebook will guide you through data inspection, cleaning, exploratory data analysis, preprocessing, model training, evaluation, and sample prediction.
 
-The trained machine learning models are also available in the `models` folder.
-
+The saved model files are also available in the repository's `models` folder.
 
 ## Limitations and Disclaimer
 
